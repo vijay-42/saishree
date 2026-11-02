@@ -43,7 +43,7 @@ export default function HeritagePage() {
       />
 
       <article className="section">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <TableOfContents title="On this page" items={toc} />
           </aside>

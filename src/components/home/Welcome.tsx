@@ -7,7 +7,7 @@ import { Reveal } from "@/components/common/Reveal";
  */
 export function Welcome() {
   return (
-    <section aria-label="Welcome" className="pb-20 pt-24 lg:pb-28 lg:pt-36">
+    <section aria-label="Welcome" className="pb-14 pt-16 lg:pb-20 lg:pt-24">
       <Reveal className="container-luxe">
         <div className="mx-auto max-w-4xl text-center">
           <KnotMark className="mx-auto size-6 text-gold" />

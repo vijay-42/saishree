@@ -8,7 +8,7 @@ import { FacilityIcon } from "./FacilityIcon";
 /** Home page facilities strip on navy with gold line icons. Pass only verified facilities. */
 export function FacilityBand({ items }: { items: Facility[] }) {
   return (
-    <section aria-labelledby="facilities-title" className="on-dark jaali bg-navy-deep py-20 text-ivory lg:py-24">
+    <section aria-labelledby="facilities-title" className="on-dark jaali bg-navy-deep py-14 text-ivory lg:py-20">
       <div className="container-luxe grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-4">
           <h2 id="facilities-title" className="display-md">

@@ -14,7 +14,7 @@ import dimensions from "./generated/image-dimensions.json";
  * Never use stock or AI-generated images to represent the hotel.
  */
 
-export type ImageKind = "property" | "artwork" | "brand";
+export type ImageKind = "property" | "artwork" | "brand" | "place";
 
 export type SiteImage = {
   src: string;
@@ -109,6 +109,13 @@ export const images = {
     caption: "Bayajabai Kote offering food to Sai Baba — painting",
     kind: "artwork",
     source: "Artwork used on previous website. TODO(hotel): confirm artist / permission to reproduce and add credit.",
+  }),
+  samadhiMandir: img("/images/original-site/samadhi-mandir-sai-baba.jpg", {
+    alt: "Inside the Samadhi Mandir, Shirdi: the Sai Baba idol framed by gilded pillars and arches, with flowers and silver lamps before it",
+    caption: "Samadhi Mandir, Shirdi",
+    kind: "place",
+    source:
+      "From the previous website (Samadhi-Mandir-Sai-Baba-Photo-91-1320x880.jpg). Third-party photo, owner unknown. Added at the owner's request, 2 Nov 2026. TODO(hotel): confirm permission to use or replace with your own photo.",
   }),
   ogDefault: img("/images/brand/og-default.jpg", {
     alt: "Sai Shree Hotel logo beside a photo of a spacious guest room",

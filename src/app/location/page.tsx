@@ -26,7 +26,7 @@ export default function LocationPage() {
       />
 
       <section className="section">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="display-md text-navy">Where is Sai Shree Hotel?</h2>
             <p className="mt-5 text-[1.0625rem] leading-8 text-ink/85">
@@ -76,7 +76,7 @@ export default function LocationPage() {
         <div className="container-luxe">
           <p className="eyebrow">Getting Here</p>
           <h2 id="getting-here" className="display-lg mt-5 max-w-3xl text-navy">How do I reach Sai Shree Hotel?</h2>
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
             {[
               { title: "By air", text: "Shirdi Airport serves the town with domestic flights. From the airport, continue to the hotel by taxi." },
               { title: "By train", text: "Sainagar Shirdi railway station is the town’s own station. Taxis and auto-rickshaws are available for the short onward journey." },
@@ -104,7 +104,7 @@ export default function LocationPage() {
             Shirdi’s principal sacred sites are clustered around the Shri Saibaba Sansthan temple complex. Ask our team
             for the best route from the hotel.
           </p>
-          <ul className="mt-14 grid gap-x-12 md:grid-cols-2">
+          <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
             {attractions.map((a) => (
               <li key={a.name} className="border-b border-line py-7">
                 <div className="flex items-baseline justify-between gap-4">

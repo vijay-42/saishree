@@ -1,5 +1,6 @@
 import { attractions } from "@/data/attractions";
 import { faqs } from "@/data/faqs";
+import { publishedRooms } from "@/data/rooms";
 import { absoluteUrl, fullAddress, site } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -36,6 +37,12 @@ ${site.name} is located at ${fullAddress}. It is a unit of ${site.operator}. The
 - [FAQs](${absoluteUrl("/faqs")}): common questions about staying at the hotel
 - [Shirdi Travel Guide](${absoluteUrl("/shirdi-travel-guide")}): Sai Baba temple, aartis, festivals and travel to Shirdi
 
+## Rooms
+
+${publishedRooms.map((r) => `- [${r.name}](${absoluteUrl(`/rooms/${r.slug}`)}): ${r.shortDescription}`).join("\n")}
+
+Tariffs depend on dates; contact the hotel for current rates.
+
 ## Heritage
 
 Bayajabai Kote was an early devotee of Sai Baba in Shirdi. According to Shri Sai Satcharitra (Chapter 8), she searched the woods daily to bring him food, and Sai Baba remembered her service until his Mahasamadhi and cared for her son, Tatya Kote Patil. The hotel stands on Bayaja Bai Kote Road, named after her.
@@ -50,7 +57,7 @@ ${verifiedFaqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}
 
 ## Not yet published
 
-Room categories, tariffs, facilities, check-in/check-out times and distances to attractions are being confirmed by hotel management. Contact the hotel for current details rather than relying on third-party listings.
+Tariffs, facilities, check-in/check-out times and distances to attractions are being confirmed by hotel management. Contact the hotel for current details rather than relying on third-party listings.
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

@@ -31,10 +31,9 @@ export const faqs: Faq[] = [
   {
     question: "What room options are available?",
     answer:
-      "Our room information is being updated following property upgrades under Alaukik Hotels LLP. Please call or WhatsApp us for the current room types, occupancy and tariffs for your dates.",
+      "We have two room types: the Deluxe Room (250 sq. ft., king-size bed, for two guests) and the Sai Shree Suite (500 sq. ft., king-size bed, separate living room and two bathrooms, suited to families). An extra bed can be arranged on request. Please call or WhatsApp us for availability and tariffs for your dates.",
     verified: true,
     home: true,
-    todo: "Replace with confirmed room categories once rooms.ts entries are verified.",
   },
   {
     question: "What are the check-in and check-out timings?",

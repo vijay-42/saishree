@@ -38,7 +38,7 @@ export function HeritageTimeline() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   return (
-    <ol ref={ref} className="relative mt-16 md:mt-20">
+    <ol ref={ref} className="relative mt-10 md:mt-14">
       {/* Track + animated gold progress line */}
       <span aria-hidden="true" className="absolute bottom-2 left-[7px] top-2 w-px bg-ivory/15 md:left-1/2" />
       <m.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gold md:left-1/2" />
@@ -46,7 +46,7 @@ export function HeritageTimeline() {
       {milestones.map((ms, i) => {
         const right = i % 2 === 1;
         return (
-          <li key={ms.title} className="relative grid pb-14 pl-12 last:pb-0 md:grid-cols-2 md:gap-16 md:pl-0">
+          <li key={ms.title} className="relative grid pb-10 pl-12 last:pb-0 md:grid-cols-2 md:gap-12 md:pl-0">
             <m.span
               aria-hidden="true"
               className="absolute left-0 top-1.5 size-[15px] rounded-full border border-gold bg-navy md:left-1/2 md:-translate-x-1/2"

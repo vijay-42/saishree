@@ -3,9 +3,11 @@ import { AartiDay } from "@/components/common/AartiDay";
 import { EnquiryCta } from "@/components/common/EnquiryCta";
 import { PageHero } from "@/components/common/PageHero";
 import { ReadingProgress } from "@/components/common/ReadingProgress";
+import { SiteImage } from "@/components/common/SiteImage";
 import { TableOfContents } from "@/components/common/TableOfContents";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { attractions } from "@/data/attractions";
+import { images } from "@/data/images";
 import { buildMetadata } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
 
@@ -13,7 +15,7 @@ const title = "Shirdi Travel Guide: Sai Baba Temple, Aarti & Darshan Tips";
 const description =
   "Plan your Shirdi pilgrimage: Sai Baba’s history, the Samadhi Mandir and sacred sites, daily aartis, festivals, how to reach Shirdi and practical darshan tips.";
 
-export const metadata = buildMetadata({ title: `${title} | Sai Shree Hotel`, description, path: "/shirdi-travel-guide" });
+export const metadata = buildMetadata({ title: "Shirdi Travel Guide: Temple, Aarti & Darshan Tips", description, path: "/shirdi-travel-guide" });
 
 const toc = [
   { id: "about-shirdi", label: "Why is Shirdi important?" },
@@ -43,7 +45,7 @@ export default function TravelGuidePage() {
       />
 
       <article className="section">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <TableOfContents title="In this guide" items={toc} />
           </aside>
@@ -70,6 +72,12 @@ export default function TravelGuidePage() {
             </p>
 
             <h2 id="sacred-sites">Which sacred sites should I visit in Shirdi?</h2>
+            <figure>
+              <SiteImage image={images.samadhiMandir} sizes="(min-width: 1024px) 60vw, 100vw" />
+              <figcaption className="mt-3 text-xs uppercase tracking-[0.16em] text-muted">
+                {images.samadhiMandir.caption}
+              </figcaption>
+            </figure>
             <ul>
               {attractions.map((a) => (
                 <li key={a.name}>

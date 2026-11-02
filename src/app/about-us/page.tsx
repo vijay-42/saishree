@@ -33,7 +33,7 @@ export default function AboutPage() {
       />
 
       <section className="section">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
           <div className="prose-luxe lg:col-span-7">
             <h2 className="!mt-0">Who we are</h2>
             <p>
@@ -87,7 +87,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section border-t border-line pt-16 lg:pt-20">
+      <section className="section border-t border-line pt-12 lg:pt-16">
         <div className="container-luxe grid gap-px border border-line bg-line md:grid-cols-3">
           {[
             { title: "Our Heritage", text: "The story of Bayajabai Kote and Sai Baba.", href: "/our-heritage" },

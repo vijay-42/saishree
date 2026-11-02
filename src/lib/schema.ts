@@ -8,7 +8,7 @@
 import { publishedFacilities } from "@/data/facilities";
 import type { Faq } from "@/data/faqs";
 import { images } from "@/data/images";
-import type { Room } from "@/data/rooms";
+import { publishedRooms, type Room } from "@/data/rooms";
 import { absoluteUrl, site } from "@/data/site";
 
 type JsonLd = Record<string, unknown>;
@@ -57,6 +57,9 @@ export function hotelSchema(): JsonLd {
     ...(sameAs.length > 0 && { sameAs }),
     ...(site.checkInTime && { checkinTime: site.checkInTime }),
     ...(site.checkOutTime && { checkoutTime: site.checkOutTime }),
+    ...(publishedRooms.length > 0 && {
+      containsPlace: publishedRooms.map((r) => ({ "@id": absoluteUrl(`/rooms/${r.slug}#room`) })),
+    }),
     ...(publishedFacilities.length > 0 && {
       amenityFeature: publishedFacilities.map((f) => ({
         "@type": "LocationFeatureSpecification",
@@ -125,6 +128,7 @@ export function hotelRoomSchema(room: Room): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "HotelRoom",
+    "@id": absoluteUrl(`/rooms/${room.slug}#room`),
     name: `${room.name} — ${site.name}`,
     description: room.description.join(" "),
     url: absoluteUrl(`/rooms/${room.slug}`),
@@ -140,6 +144,22 @@ export function hotelRoomSchema(room: Room): JsonLd {
     ...(room.amenities.length > 0 && {
       amenityFeature: room.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
     }),
+  };
+}
+
+/** List of room types for the Rooms page. */
+export function roomListSchema(rooms: Room[]): JsonLd | null {
+  if (rooms.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `Rooms at ${site.name}, Shirdi`,
+    itemListElement: rooms.map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(`/rooms/${r.slug}`),
+      name: r.name,
+    })),
   };
 }
 

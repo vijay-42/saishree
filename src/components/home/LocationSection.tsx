@@ -9,7 +9,7 @@ import { fullAddress, links, site } from "@/data/site";
 export function LocationSection() {
   return (
     <section aria-labelledby="location-title" className="section bg-sand">
-      <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="container-luxe grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <h2 id="location-title" className="display-lg text-navy">
             <MaskReveal>How to find us</MaskReveal>

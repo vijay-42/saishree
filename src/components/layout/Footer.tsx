@@ -12,7 +12,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 -right-32 size-[34rem] bg-[url('/images/brand/monogram-light.png')] bg-contain bg-no-repeat opacity-[0.04]"
       />
-      <div className="container-luxe relative grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
+      <div className="container-luxe relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
         <div className="lg:col-span-4">
           <Link href="/" aria-label={`${site.name} — home`} className="inline-block">
             <Image src="/images/brand/logo-light.png" alt="" width={461} height={316} sizes="160px" className="h-auto w-36" />

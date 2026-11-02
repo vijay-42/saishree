@@ -7,7 +7,10 @@ import { RoomsShowcase } from "@/components/rooms/RoomsShowcase";
 import { faqs, toQA } from "@/data/faqs";
 import { images } from "@/data/images";
 import { site } from "@/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { publishedRooms } from "@/data/rooms";
 import { buildMetadata } from "@/lib/metadata";
+import { faqSchema, roomListSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: "Rooms & Accommodation in Shirdi | Sai Shree Hotel",
@@ -51,7 +54,7 @@ export default function RoomsPage() {
       <section aria-labelledby="how-to-book" className="section border-t border-line bg-sand">
         <div className="container-luxe">
           <SectionHeading id="how-to-book" title="How do I book a room at Sai Shree Hotel?" />
-          <ol className="mt-14 grid gap-10 md:grid-cols-3">
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="border-t border-gold pt-8">
                 <span className="font-serif text-4xl italic text-gold" aria-hidden="true">
@@ -62,7 +65,7 @@ export default function RoomsPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-12 max-w-2xl text-[0.98rem] leading-7 text-ink/85">
+          <p className="mt-10 max-w-2xl text-[0.98rem] leading-7 text-ink/85">
             Call or WhatsApp <a href={`tel:${site.phone.e164}`} className="text-navy underline decoration-gold underline-offset-4">{site.phone.display}</a>,
             email <a href={`mailto:${site.email}`} className="text-navy underline decoration-gold underline-offset-4">{site.email}</a>, or use our{" "}
             <Link href="/contact#enquiry" className="text-navy underline decoration-gold underline-offset-4">enquiry form</Link>.
@@ -83,6 +86,8 @@ export default function RoomsPage() {
       </section>
 
       <EnquiryCta />
+      {roomListSchema(publishedRooms) && <JsonLd data={roomListSchema(publishedRooms)!} />}
+      {faqSchema(roomFaqs) && <JsonLd data={faqSchema(roomFaqs)!} />}
     </>
   );
 }

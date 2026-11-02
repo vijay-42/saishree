@@ -10,7 +10,7 @@ export function GuestReviews() {
         <h2 id="reviews-title" className="display-lg mt-5 text-navy">
           In Our Guests’ Words
         </h2>
-        <ul className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (
             <li key={r.quote}>
               <figure className="h-full border-t border-gold pt-8">

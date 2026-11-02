@@ -7,7 +7,7 @@ import type { Room } from "@/data/rooms";
 export function RoomCard({ room }: { room: Room }) {
   return (
     <article className="group flex flex-col border border-line bg-surface">
-      <Link href={`/rooms/${room.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-sand" tabIndex={-1} aria-hidden="true">
+      <Link href={`/rooms/${room.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-sand" tabIndex={-1} aria-hidden="true">
         {room.image && (
           <SiteImage
             image={room.image}

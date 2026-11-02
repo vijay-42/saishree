@@ -17,7 +17,7 @@ const helpful = [
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden pt-40 pb-28 md:pt-52 md:pb-36">
+    <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 size-[28rem] bg-[url('/images/brand/monogram.png')] bg-contain bg-no-repeat opacity-[0.05]" />
       <div className="container-luxe relative max-w-3xl">
         <p className="eyebrow">Error 404</p>

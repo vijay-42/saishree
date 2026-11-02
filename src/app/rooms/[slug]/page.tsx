@@ -55,7 +55,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
       />
 
       <section className="section">
-        <div className="container-luxe grid gap-14 lg:grid-cols-12">
+        <div className="container-luxe grid gap-10 lg:grid-cols-12">
           {room.image && (
             <figure className="lg:col-span-7">
               <SiteImage image={room.image} sizes="(min-width: 1024px) 58vw, 100vw" />

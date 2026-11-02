@@ -1,4 +1,4 @@
-import type { SiteImage } from "./images";
+import { images, type SiteImage } from "./images";
 
 /**
  * Room catalogue.
@@ -37,7 +37,7 @@ export const rooms: Room[] = [
   {
     slug: "deluxe-room",
     name: "Deluxe Room",
-    verified: false,
+    verified: true,
     shortDescription:
       "A 250 sq. ft. room with a king-size bed, designed for two guests.",
     description: [
@@ -56,13 +56,13 @@ export const rooms: Room[] = [
       "Tea & coffee maker",
       "Complimentary drinking water (as per occupancy)",
     ],
-    image: null,
-    notes: "DRAFT from old website. TODO(hotel): confirm size, bed, amenities and extra-bed policy.",
+    image: images.roomWideView,
+    notes: "Published 2 Nov 2026 with details from old website. TODO(hotel): confirm size, bed, amenities and extra-bed policy.",
   },
   {
     slug: "sai-shree-suite",
     name: "Sai Shree Suite",
-    verified: false,
+    verified: true,
     shortDescription:
       "A 500 sq. ft. suite with a king-size bed, a separate living room and two bathrooms — suited to families.",
     description: [
@@ -82,8 +82,9 @@ export const rooms: Room[] = [
       "Tea & coffee maker",
       "Drinking water (as per occupancy)",
     ],
-    image: null,
-    notes: "DRAFT from old website. TODO(hotel): confirm occupancy, layout and amenities.",
+    // TEMPORARY: general room photo until a real suite photo arrives.
+    image: images.roomDeskSeating,
+    notes: "Published 2 Nov 2026 with details from old website. TODO(hotel): send a suite photo; confirm occupancy, layout and amenities.",
   },
 ];
 

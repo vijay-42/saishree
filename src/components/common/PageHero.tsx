@@ -16,23 +16,23 @@ const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 /** Typographic page header used on inner pages (no photo required), with a staggered entrance. */
 export function PageHero({ eyebrow, title, intro, crumbs, children }: Props) {
   return (
-    <header className="relative overflow-hidden border-b border-line bg-ivory pt-32 pb-16 md:pt-44 md:pb-24">
+    <header className="relative overflow-hidden border-b border-line bg-ivory pt-28 pb-10 md:pt-36 md:pb-14">
       <div className="container-luxe relative">
         <div className="enter-fade" style={d(0)}>
           <Breadcrumbs items={crumbs} />
         </div>
-        <p className="eyebrow enter mt-10" style={d(0.06)}>
+        <p className="eyebrow enter mt-6" style={d(0.06)}>
           {eyebrow}
         </p>
-        <h1 className="display-xl enter mt-6 max-w-4xl text-navy" style={d(0.12)}>
+        <h1 className="display-xl enter mt-4 max-w-4xl text-navy" style={d(0.12)}>
           {title}
         </h1>
         {intro && (
-          <div className="lead enter mt-8 max-w-2xl" style={d(0.24)}>
+          <div className="lead enter mt-5 max-w-2xl" style={d(0.24)}>
             {intro}
           </div>
         )}
-        <div className="enter-fade mt-12" style={d(0.36)}>
+        <div className="enter-fade mt-8" style={d(0.36)}>
           <KnotDivider align="left" />
         </div>
         {children}

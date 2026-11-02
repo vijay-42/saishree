@@ -80,7 +80,7 @@ export function AartiDay() {
       </div>
 
       {/* Dawn → day → dusk → night */}
-      <div className="relative mt-14 mb-16">
+      <div className="relative mt-10 mb-10">
         <div
           aria-hidden="true"
           className="h-2 w-full rounded-full"

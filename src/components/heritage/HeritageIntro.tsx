@@ -9,7 +9,7 @@ import { images } from "@/data/images";
 export function HeritageIntro() {
   return (
     <section aria-labelledby="heritage-intro-title" className="section overflow-hidden">
-      <div className="container-luxe grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="container-luxe grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <figure className="group relative">
             <div

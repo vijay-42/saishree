@@ -16,7 +16,7 @@ export function EnquiryCta({
 }: Props) {
   return (
     <section aria-labelledby="enquiry-cta-title" className="on-dark jaali relative overflow-hidden bg-navy text-ivory">
-      <Reveal className="container-luxe relative py-24 text-center lg:py-32">
+      <Reveal className="container-luxe relative py-16 text-center lg:py-20">
         <p className="font-caps text-[0.8rem] uppercase tracking-[0.24em] text-gold-soft">Om Sai Ram</p>
         <KnotDivider className="mt-5" />
         <h2 id="enquiry-cta-title" className="display-lg mx-auto mt-8 max-w-3xl">

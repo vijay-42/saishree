@@ -15,10 +15,12 @@ import { RoomsShowcase } from "@/components/rooms/RoomsShowcase";
 import { publishedFacilities } from "@/data/facilities";
 import { homeFaqs, toQA } from "@/data/faqs";
 import { GALLERY_MIN_PHOTOS_FOR_HOME, galleryImages } from "@/data/gallery";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
+import { faqSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
-  title: "Sai Shree Hotel Shirdi | Heritage Hospitality",
+  title: "Sai Shree Hotel Shirdi | Rooms for Sai Baba Darshan",
   description:
     "Sai Shree Hotel is a heritage-inspired hotel on Bayaja Bai Kote Road, Shirdi. Enquire about rooms for your Sai Baba darshan by phone, WhatsApp or online.",
   path: "/",
@@ -73,6 +75,7 @@ export default function HomePage() {
       </section>
 
       <EnquiryCta />
+      {faqSchema(homeFaqs) && <JsonLd data={faqSchema(homeFaqs)!} />}
     </>
   );
 }

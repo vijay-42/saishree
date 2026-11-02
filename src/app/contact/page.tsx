@@ -40,7 +40,7 @@ export default function ContactPage() {
       />
 
       <section className="section">
-        <div className="container-luxe grid gap-16 lg:grid-cols-12">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="display-md text-navy">Contact details</h2>
             <div className="mt-6 border-t border-line">

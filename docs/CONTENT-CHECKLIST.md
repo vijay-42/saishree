@@ -53,10 +53,11 @@ Gallery behaviour: the homepage gallery section appears at **4+** photos. The ga
 
 ## 3. Assets intentionally NOT reused from the old site
 
+> **Reused at the owner's request (2 Nov 2026):** the Samadhi Mandir photo (third-party, owner unknown) is on the Shirdi travel guide. **TODO(hotel):** confirm permission for the Samadhi Mandir photo.
+
 | Asset | Reason |
 |---|---|
-| `Gemini_Generated_Image…png` ("Opening Soon" lobby banner) | AI-generated image of a lobby, so it does not show the real property. Also says "opening soon" |
-| `Samadhi-Mandir-Sai-Baba-Photo-91-1320x880.jpg` | Third-party photograph (Nikon, 2019) of unknown ownership |
+| `Gemini_Generated_Image…png` ("Opening Soon" lobby banner) | AI-generated image of a lobby, so it does not show the real property. Also says "opening soon". Briefly added on 2 Nov 2026, then removed at the owner's request |
 | `SAI BABA IMAGE.jpg` | Unknown source / rights |
 | Getty stock image (breakfast tray) | Stock photo presented as a room |
 | `blob.png` | Duplicate of the room photo with white padding |

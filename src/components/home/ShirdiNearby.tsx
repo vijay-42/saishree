@@ -26,7 +26,7 @@ export function ShirdiNearby() {
           <NextAarti className="shrink-0 rounded-full border border-ivory/20 px-5 py-3 text-sm text-ivory/85 hover:border-gold hover:text-ivory" />
         </div>
 
-        <Stagger as="ul" className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <Stagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {sites.map((site, i) => (
             <StaggerItem as="li" key={site.name}>
               <Link
