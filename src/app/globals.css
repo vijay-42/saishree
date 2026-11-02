@@ -1,26 +1,390 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Sai Shree Hotel — design tokens
+   Palette: deep navy + warm champagne gold on a soft cream background.
+   All text pairings pass WCAG AA:
+   - `muted` on ivory 5.4:1, `gold-ink` on ivory 5.7:1 (small text).
+   - `gold-soft` on navy 9.5:1 (small text on dark sections).
+   - `gold` is for buttons, rules, icons, borders and large display text.
+------------------------------------------------------------------- */
+@theme {
+  --color-navy: #132a4a;
+  --color-navy-deep: #0b1b33;
+  --color-navy-soft: #1e3a60;
+  --color-gold: #c5a46d;
+  --color-gold-ink: #7a5c2a;
+  --color-gold-soft: #e6d0a2;
+  --color-ivory: #f8f5ef;
+  --color-sand: #f1ebe0;
+  --color-surface: #ffffff;
+  --color-ink: #1c2333;
+  --color-muted: #5f6573;
+  --color-line: #e6e0d4;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), Jost, ui-sans-serif, system-ui, sans-serif;
+  /* Carved-capital face for menus, buttons and small labels. Use uppercase + tracking. */
+  --font-caps: var(--font-marcellus), Marcellus, Georgia, serif;
+
+  --breakpoint-xs: 26rem;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* Native <dialog> backdrop for the gallery lightbox */
+  dialog::backdrop {
+    background: rgb(11 27 51 / 0.94);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-luxe {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .container-luxe {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section {
+    padding-block: 5rem;
+  }
+  @media (min-width: 64rem) {
+    .section {
+      padding-block: 8rem;
+    }
+  }
+
+  /* Small uppercase label above headings */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-family: var(--font-caps);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .on-dark .eyebrow {
+    color: var(--color-gold-soft);
+  }
+
+  .display-xl {
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
+    line-height: 1.02;
+    font-weight: 500;
+  }
+  .display-lg {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    line-height: 1.08;
+    font-weight: 500;
+  }
+  .display-md {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 500;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-muted);
+  }
+  @media (min-width: 64rem) {
+    .lead {
+      font-size: 1.125rem;
+    }
+  }
+  .on-dark .lead {
+    color: rgb(248 245 239 / 0.82);
+  }
+
+  /* Long-form editorial copy */
+  .prose-luxe {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-ink);
+  }
+  .prose-luxe > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-luxe h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    margin-top: 2.5em;
+    color: var(--color-navy);
+  }
+  .prose-luxe h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-top: 2em;
+    color: var(--color-navy);
+  }
+  .prose-luxe a {
+    color: var(--color-navy);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 0.2em;
+  }
+  .prose-luxe a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-luxe ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-luxe ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .prose-luxe ul > li + li {
+    margin-top: 0.5rem;
+  }
+  .prose-luxe ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--color-gold);
+  }
+  .prose-luxe strong {
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+
+  /* Jaali: a faint carved-lattice texture for navy sections */
+  .jaali {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e6d0a2' stroke-width='0.75' stroke-opacity='0.07'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3Cpath d='M0 0 4 4M56 0 52 4M0 56 4 52M56 56 52 52'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion system
+   CSS-first so effects run before JavaScript loads and cost nothing.
+   Everything here is disabled by the reduced-motion rule above.
+------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.06) translate3d(0.6%, 0.4%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* Staggered entrance for above-the-fold content: add .enter and a --d delay */
+  .enter {
+    animation: rise 0.8s var(--ease-luxe) both;
+    animation-delay: var(--d, 0s);
+  }
+  .enter-fade {
+    animation: fade 0.8s var(--ease-luxe) both;
+    animation-delay: var(--d, 0s);
+  }
+
+
+  .kenburns {
+    animation: kenburns 12s var(--ease-luxe) both;
+  }
+
+
+  .ping-soft {
+    animation: ping-soft 2.2s var(--ease-luxe) infinite;
+  }
+
+
+
+  /* Button hover: colour sweep from the left */
+  .btn-sweep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sweep, var(--color-navy-deep));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.55s var(--ease-luxe);
+  }
+  .btn-sweep:hover::before,
+  .btn-sweep:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Animated underline for text links */
+  .link-draw {
+    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Scroll-linked parallax (progressive enhancement: Chrome/Edge/Safari 26+) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes hero-drift {
+      to {
+        transform: translateY(18%);
+      }
+    }
+    @keyframes hero-content-out {
+      to {
+        opacity: 0;
+        transform: translateY(-60px);
+      }
+    }
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .hero-content-out {
+      animation: hero-content-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+
+  /* Page-to-page crossfade (React <ViewTransition default="page">) */
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  ::view-transition-old(.page) {
+    animation: vt-out 0.28s var(--ease-luxe) both;
+  }
+  ::view-transition-new(.page) {
+    animation: vt-in 0.6s var(--ease-luxe) 0.08s both;
+  }
 }

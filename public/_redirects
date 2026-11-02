@@ -1,0 +1,12 @@
+# 301 redirects from the previous GoDaddy website to the new URLs.
+# Used by Netlify and Cloudflare Pages. Keep in sync with public/.htaccess and vercel.json.
+/about-sai-shree-hotel        /about-us              301
+/about-sai-shree-hotel/       /about-us              301
+/sai-shree-accmommodation     /rooms                 301
+/sai-shree-accmommodation/    /rooms                 301
+/sai-shree-accommodation      /rooms                 301
+/sai-temple-information       /shirdi-travel-guide   301
+/sai-temple-information/      /shirdi-travel-guide   301
+/ols/*                        /                      301
+/sitemap.website.xml          /sitemap.xml           301
+/sitemap.ols.xml              /sitemap.xml           301

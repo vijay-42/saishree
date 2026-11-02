@@ -1,69 +1,78 @@
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { Accordion } from "@/components/common/Accordion";
+import { ButtonLink } from "@/components/common/Button";
+import { EnquiryCta } from "@/components/common/EnquiryCta";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import { FacilityBand } from "@/components/facilities/FacilityBand";
+import { Filmstrip } from "@/components/gallery/Filmstrip";
+import { HeritageIntro } from "@/components/heritage/HeritageIntro";
+import { GuestReviews } from "@/components/home/GuestReviews";
+import { Hero } from "@/components/home/Hero";
+import { LocationSection } from "@/components/home/LocationSection";
+import { ShirdiNearby } from "@/components/home/ShirdiNearby";
+import { Welcome } from "@/components/home/Welcome";
+import { RoomsShowcase } from "@/components/rooms/RoomsShowcase";
+import { publishedFacilities } from "@/data/facilities";
+import { homeFaqs, toQA } from "@/data/faqs";
+import { GALLERY_MIN_PHOTOS_FOR_HOME, galleryImages } from "@/data/gallery";
+import { buildMetadata } from "@/lib/metadata";
 
-export default function Home() {
+export const metadata = buildMetadata({
+  title: "Sai Shree Hotel Shirdi | Heritage Hospitality",
+  description:
+    "Sai Shree Hotel is a heritage-inspired hotel on Bayaja Bai Kote Road, Shirdi. Enquire about rooms for your Sai Baba darshan by phone, WhatsApp or online.",
+  path: "/",
+});
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <Hero />
+      <Welcome />
+
+      <section aria-labelledby="rooms-title" className="section pt-0">
+        <div className="container-luxe">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <SectionHeading
+              id="rooms-title"
+              title="Our rooms"
+              intro="For pilgrims, couples and families. Every booking is arranged personally by our team."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <ButtonLink href="/rooms" variant="text" icon={<ArrowRight className="size-4" />} className="shrink-0">
+              All rooms
+            </ButtonLink>
+          </div>
+          <div className="mt-12">
+            <RoomsShowcase />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {galleryImages.length >= GALLERY_MIN_PHOTOS_FOR_HOME && <Filmstrip photos={galleryImages} />}
+
+      <HeritageIntro />
+      <ShirdiNearby />
+
+      <LocationSection />
+      {/* Dark band: placed between light sections so dark sections never sit back to back */}
+      {publishedFacilities.length > 0 && <FacilityBand items={publishedFacilities} />}
+      <GuestReviews />
+
+      <section aria-labelledby="faq-title" className="section">
+        <div className="container-luxe grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="faq-title" title="Before you travel" size="md" />
+            <ButtonLink href="/faqs" variant="text" className="mt-8" icon={<ArrowRight className="size-4" />}>
+              All questions
+            </ButtonLink>
+          </div>
+          <div className="lg:col-span-8">
+            <Accordion items={toQA(homeFaqs)} />
+          </div>
+        </div>
+      </section>
+
+      <EnquiryCta />
+    </>
   );
 }

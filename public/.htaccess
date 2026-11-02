@@ -1,0 +1,39 @@
+# Apache / cPanel hosting (e.g. GoDaddy Linux hosting).
+# Keep in sync with public/_redirects and vercel.json.
+
+Options -MultiViews
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and the bare domain
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://saishreehotel.com/$1 [R=301,L]
+
+  # Old website URLs -> new URLs (301)
+  RewriteRule ^about-sai-shree-hotel/?$ /about-us [R=301,L]
+  RewriteRule ^sai-shree-acc(m)?ommodation/?$ /rooms [R=301,L]
+  RewriteRule ^sai-temple-information/?$ /shirdi-travel-guide [R=301,L]
+  RewriteRule ^ols(/.*)?$ / [R=301,L]
+  RewriteRule ^sitemap\.(website|ols)\.xml$ /sitemap.xml [R=301,L]
+
+  # Remove trailing slash (canonical URLs have none)
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Serve /page from /page.html (Next.js static export)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  <FilesMatch "\.(webp|png|jpg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
