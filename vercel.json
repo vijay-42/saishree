@@ -8,6 +8,7 @@
     { "source": "/sai-shree-accommodation", "destination": "/rooms", "permanent": true },
     { "source": "/sai-temple-information", "destination": "/shirdi-travel-guide", "permanent": true },
     { "source": "/ols/:path*", "destination": "/", "permanent": true },
+    { "source": "/rooms/deluxe-room", "destination": "/rooms/deluxe-double", "permanent": true },
     { "source": "/sitemap.website.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/sitemap.ols.xml", "destination": "/sitemap.xml", "permanent": true }
   ],

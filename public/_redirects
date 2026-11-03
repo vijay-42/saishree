@@ -8,5 +8,6 @@
 /sai-temple-information       /shirdi-travel-guide   301
 /sai-temple-information/      /shirdi-travel-guide   301
 /ols/*                        /                      301
+/rooms/deluxe-room           /rooms/deluxe-double   301
 /sitemap.website.xml          /sitemap.xml           301
 /sitemap.ols.xml              /sitemap.xml           301

@@ -6,11 +6,9 @@ import { images, type SiteImage } from "./images";
  * A room is shown on the website (cards, /rooms/[slug] page, sitemap and
  * HotelRoom structured data) ONLY when `verified: true`.
  *
- * The two entries below are DRAFTS copied from the previous website's
- * accommodation page. They were written before the property upgrade by
- * Alaukik Hotels LLP and contain inconsistencies (the old page also mentions
- * "Deluxe Double / Triple / Family" rooms), so they stay hidden until hotel
- * management confirms every field.
+ * The hotel has three room types (confirmed by the hotel, 2 Nov 2026):
+ * Deluxe Double, Deluxe Triple and Sai Shree Suite. Some details still come
+ * from the old website — see each room's `notes`.
  *
  * TO PUBLISH A ROOM: correct the details, add a real photo of that room type
  * to `image`, then set `verified: true`.
@@ -35,13 +33,13 @@ export type Room = {
 
 export const rooms: Room[] = [
   {
-    slug: "deluxe-room",
-    name: "Deluxe Room",
+    slug: "deluxe-double",
+    name: "Deluxe Double",
     verified: true,
     shortDescription:
       "A 250 sq. ft. room with a king-size bed, designed for two guests.",
     description: [
-      "A 250 sq. ft. Deluxe Room with a king-size bed for a comfortable stay in Shirdi.",
+      "A 250 sq. ft. Deluxe Double room with a king-size bed for a comfortable stay in Shirdi.",
       "An extra bed for one additional guest can be arranged on request (chargeable).",
     ],
     capacity: "2 guests",
@@ -58,6 +56,32 @@ export const rooms: Room[] = [
     ],
     image: images.roomWideView,
     notes: "Published 2 Nov 2026 with details from old website. TODO(hotel): confirm size, bed, amenities and extra-bed policy.",
+  },
+  {
+    slug: "deluxe-triple",
+    name: "Deluxe Triple",
+    verified: true,
+    shortDescription:
+      "A deluxe room with a double bed and a single bed for three guests — suited to small families or friends travelling together.",
+    description: [
+      "A Deluxe Triple room with a double bed and a separate single bed, suited to small families or friends visiting Shirdi together.",
+      "The room has a long work desk with TV, an in-room tea and coffee tray, and two armchairs by the window.",
+    ],
+    capacity: "3 guests",
+    maxOccupancy: 3,
+    bed: "Double bed + single bed",
+    sizeSqFt: null,
+    amenities: [
+      "Air conditioning",
+      "Flat-screen TV",
+      "Attached bathroom",
+      "Work desk",
+      "Tea & coffee maker",
+      "Complimentary drinking water (as per occupancy)",
+      "Seating area with armchairs",
+    ],
+    image: images.tripleBeds,
+    notes: "Photos added 2 Nov 2026. TODO(hotel): confirm room size and safe-locker availability.",
   },
   {
     slug: "sai-shree-suite",

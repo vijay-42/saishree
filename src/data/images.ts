@@ -104,6 +104,49 @@ export const images = {
     kind: "property",
     source: "Hotel photo from the property's Agoda listing (pix8.agoda.net/hotelImages/487997/0/49573bfd8d21eb5d3d7bc035d5e3029e.jpg), fetched 2 Nov 2026. Same room style as guestRoomPortrait. TODO(hotel): confirm this room still looks like this after the upgrade.",
   }),
+  // --- Deluxe Triple (original hotel photos supplied by the hotel, 2 Nov 2026) ---
+  tripleBeds: img("/images/rooms/deluxe-triple-double-and-single-bed.jpg", {
+    alt: "Deluxe Triple room at Sai Shree Hotel with a double bed and a single bed side by side, upholstered headboards, white linen with grey runners and abstract artwork",
+    caption: "Deluxe Triple: double bed and single bed",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleBedsAngled: img("/images/rooms/deluxe-triple-beds-angled-view.jpg", {
+    alt: "Angled view of the Deluxe Triple room showing a double bed and a single bed, a bedside table with telephone, and an armchair by the curtains",
+    caption: "Deluxe Triple",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleWideView: img("/images/rooms/deluxe-triple-room-wide-view.jpg", {
+    alt: "Wide view of the Deluxe Triple room with a double bed, a long wooden desk with tea tray, armchairs by the curtained window and a built-in wardrobe",
+    caption: "Deluxe Triple: desk, seating and wardrobe",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleBedPortrait: img("/images/rooms/deluxe-triple-double-bed-portrait.jpg", {
+    alt: "Double bed with white linen, grey and gold cushions and an upholstered headboard, with three abstract paintings above",
+    caption: "Double bed with upholstered headboard",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleDeskTv: img("/images/rooms/deluxe-triple-desk-and-tv.jpg", {
+    alt: "Wall-mounted flat-screen TV above a long wooden desk with a chair, snack basket, kettle and bottled water",
+    caption: "Desk and TV",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleTeaTray: img("/images/rooms/deluxe-triple-tea-tray-and-snacks.jpg", {
+    alt: "In-room electric kettle, cups, glasses and two bottles of drinking water on a tray, beside a snack basket and the Aroma pure-veg restaurant menu",
+    caption: "Tea tray, water and snacks",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
+  tripleSeating: img("/images/rooms/deluxe-triple-seating-area.jpg", {
+    alt: "Two wooden armchairs and a glass table with newspapers in front of floor-length curtains",
+    caption: "Seating area with newspapers",
+    kind: "property",
+    source: "Original hotel photo supplied by the hotel (WhatsApp, 2 Nov 2026).",
+  }),
   heritagePainting: img("/images/heritage/sai-baba-and-bayajabai-painting.jpg", {
     alt: "Painting of Sai Baba seated beneath a tree as Bayajabai Kote kneels before him and offers food on a leaf plate",
     caption: "Bayajabai Kote offering food to Sai Baba — painting",

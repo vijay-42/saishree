@@ -31,7 +31,7 @@ export const faqs: Faq[] = [
   {
     question: "What room options are available?",
     answer:
-      "We have two room types: the Deluxe Room (250 sq. ft., king-size bed, for two guests) and the Sai Shree Suite (500 sq. ft., king-size bed, separate living room and two bathrooms, suited to families). An extra bed can be arranged on request. Please call or WhatsApp us for availability and tariffs for your dates.",
+      "We have three room types: the Deluxe Double (250 sq. ft., king-size bed, for two guests), the Deluxe Triple (for three guests) and the Sai Shree Suite (500 sq. ft., king-size bed, separate living room and two bathrooms, suited to families). An extra bed can be arranged on request. Please call or WhatsApp us for availability and tariffs for your dates.",
     verified: true,
     home: true,
   },

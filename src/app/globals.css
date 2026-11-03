@@ -22,7 +22,7 @@
   --color-muted: #5f6573;
   --color-line: #e6e0d4;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-fraunces), Fraunces, Georgia, serif;
   --font-sans: var(--font-jost), Jost, ui-sans-serif, system-ui, sans-serif;
   /* Carved-capital face for menus, buttons and small labels. Use uppercase + tracking. */
   --font-caps: var(--font-marcellus), Marcellus, Georgia, serif;
@@ -56,7 +56,7 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
@@ -129,20 +129,20 @@
   .display-xl {
     font-family: var(--font-serif);
     font-size: clamp(2.5rem, 6vw, 4.75rem);
-    line-height: 1.02;
-    font-weight: 500;
+    line-height: 1.08;
+    font-weight: 400;
   }
   .display-lg {
     font-family: var(--font-serif);
     font-size: clamp(2.25rem, 4.6vw, 3.75rem);
     line-height: 1.08;
-    font-weight: 500;
+    font-weight: 400;
   }
   .display-md {
     font-family: var(--font-serif);
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.15;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .lead {

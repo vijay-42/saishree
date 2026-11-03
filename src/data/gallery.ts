@@ -10,6 +10,7 @@ export type GalleryImage = SiteImage & { category: GalleryCategory };
  */
 export const galleryImages: GalleryImage[] = [
   { ...images.roomWideView, category: "Rooms" },
+  { ...images.tripleBeds, category: "Rooms" },
   { ...images.bathroomShower, category: "Bathrooms" },
   { ...images.roomMaroonLinen, category: "Rooms" },
   { ...images.roomOliveLinen, category: "Rooms" },
@@ -21,12 +22,20 @@ export const galleryImages: GalleryImage[] = [
   { ...images.roomWorkDesk, category: "Rooms" },
   { ...images.guestRoomPortrait, category: "Rooms" },
   { ...images.roomGreyHeadboardWardrobe, category: "Rooms" },
+  { ...images.tripleWideView, category: "Rooms" },
+  { ...images.tripleBedPortrait, category: "Rooms" },
+  { ...images.tripleBedsAngled, category: "Rooms" },
+  { ...images.tripleDeskTv, category: "Rooms" },
+  { ...images.tripleTeaTray, category: "Rooms" },
+  { ...images.tripleSeating, category: "Rooms" },
 ];
 
 /** Photo set for the rooms photo browser (homepage + /rooms). */
 export const roomPhotos = [
   images.roomWideView,
+  images.tripleBeds,
   images.roomMaroonLinen,
+  images.tripleWideView,
   images.roomOliveLinen,
   images.roomBedTvMirror,
   images.roomDeskSeating,

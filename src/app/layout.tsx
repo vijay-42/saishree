@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
+import { Fraunces, Jost, Marcellus } from "next/font/google";
 import { ViewTransition } from "react";
 import { Analytics } from "@/components/common/Analytics";
 import { BackToTop } from "@/components/common/BackToTop";
@@ -13,10 +13,11 @@ import { site } from "@/data/site";
 import { siteGraph } from "@/lib/schema";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+/** Headings. */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  axes: ["opsz", "SOFT"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -57,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${jost.variable} ${marcellus.variable} antialiased`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${jost.variable} ${marcellus.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         {/* If JavaScript is unavailable, show scroll-reveal content immediately. */}
         <noscript>

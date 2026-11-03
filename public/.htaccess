@@ -18,6 +18,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^sai-shree-acc(m)?ommodation/?$ /rooms [R=301,L]
   RewriteRule ^sai-temple-information/?$ /shirdi-travel-guide [R=301,L]
   RewriteRule ^ols(/.*)?$ / [R=301,L]
+  RewriteRule ^rooms/deluxe-room/?$ /rooms/deluxe-double [R=301,L]
   RewriteRule ^sitemap\.(website|ols)\.xml$ /sitemap.xml [R=301,L]
 
   # Remove trailing slash (canonical URLs have none)
