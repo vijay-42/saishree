@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight, CalendarDays, Minus, Plus } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { links } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import { cn, formatDate, toISODate } from "@/lib/utils";
 
@@ -59,11 +59,10 @@ function Stepper({
 }
 
 /**
- * "Plan your stay" quick widget. It does not check availability — it carries
- * the guest's dates and party size into the enquiry form so they don't retype them.
+ * "Plan your stay" quick widget. "Check Availability" opens the SwiftBook
+ * booking engine in a new tab, where guests see live availability.
  */
 export function StayPlanner({ className }: { className?: string }) {
-  const router = useRouter();
   const uid = useId();
   const today = useSyncExternalStore(noopSubscribe, () => toISODate(new Date()), () => "");
   const [checkIn, setCheckIn] = useState("");
@@ -76,11 +75,8 @@ export function StayPlanner({ className }: { className?: string }) {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const params = new URLSearchParams({ adults: String(adults), rooms: String(rooms) });
-    if (checkIn) params.set("checkIn", checkIn);
-    if (checkOut && nights > 0) params.set("checkOut", checkOut);
-    trackEvent("click_enquire", { context: "stay_planner", nights });
-    router.push(`/contact?${params.toString()}#enquiry`);
+    trackEvent("click_book", { context: "stay_planner", nights });
+    window.open(links.booking, "_blank", "noopener,noreferrer");
   };
 
   const dateCell = "flex flex-col justify-center px-5 py-4 lg:px-6";
