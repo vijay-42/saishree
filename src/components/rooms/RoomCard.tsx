@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/common/Button";
 import { SiteImage } from "@/components/common/SiteImage";
 import type { Room } from "@/data/rooms";
+import { links } from "@/data/site";
 
 export function RoomCard({ room }: { room: Room }) {
   return (
@@ -55,8 +56,8 @@ export function RoomCard({ room }: { room: Room }) {
           </ul>
         )}
         <div className="mt-auto flex items-center justify-between gap-4 pt-8">
-          <ButtonLink href={`/contact?room=${room.slug}#enquiry`} track={`room-enquiry:${room.slug}`} className="px-6">
-            Enquire Now
+          <ButtonLink href={links.booking} track={`room-book:${room.slug}`} className="px-6">
+            Book Now
           </ButtonLink>
           <ButtonLink href={`/rooms/${room.slug}`} variant="text" icon={<ArrowRight className="size-4" />} aria-label={`View ${room.name} details`}>
             Details
