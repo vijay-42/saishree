@@ -1,7 +1,7 @@
 import { attractions } from "@/data/attractions";
 import { faqs } from "@/data/faqs";
 import { publishedRooms } from "@/data/rooms";
-import { absoluteUrl, fullAddress, site } from "@/data/site";
+import { absoluteUrl, fullAddress, links, site } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} is located at ${fullAddress}. It is a unit of ${site.operator}. The hotel is operational and takes room bookings by enquiry (phone, WhatsApp, email or the website form); there is no instant online booking.
+${site.name} is located at ${fullAddress}. It is a unit of ${site.operator}. The hotel is operational and takes room bookings online (${links.booking}) and by enquiry (phone, WhatsApp, email or the website form).
 
 ## Contact
 

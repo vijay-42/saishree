@@ -24,7 +24,7 @@ export const site = {
 
   tagline: "Heritage hospitality in Shirdi",
   description:
-    "Sai Shree Hotel is a hotel on Bayaja Bai Kote Road in Shirdi, Maharashtra, inspired by the legacy of Bayajabai Kote, the devotee who fed Sai Baba in his early years in Shirdi. Room bookings are made by enquiry through phone, WhatsApp, email or the website form.",
+    "Sai Shree Hotel is a hotel on Bayaja Bai Kote Road in Shirdi, Maharashtra, inspired by the legacy of Bayajabai Kote, the devotee who fed Sai Baba in his early years in Shirdi. Rooms can be booked online, or by enquiry through phone, WhatsApp, email or the website form.",
 
   phone: {
     display: "+91 77 98 110 110",
@@ -71,6 +71,10 @@ export const links = {
   directions: site.geo
     ? `https://www.google.com/maps/dir/?api=1&destination=${site.geo.latitude},${site.geo.longitude}`
     : `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`,
+  /** SwiftBook online reservation engine (live availability and instant booking). */
+  booking:
+    env(process.env.NEXT_PUBLIC_BOOKING_URL) ??
+    "https://www.swiftbook.io/inst/#home?propertyId=623NTgYgh7Impl8gjZtwyskF20HzxvRisGdR54NzM=&JDRN=Y",
   mapSearch: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
   /** Keyless Google Maps embed. Loaded only after the visitor clicks "Show map". */
   mapEmbed: site.geo

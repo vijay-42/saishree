@@ -1,8 +1,7 @@
 import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
-import Link from "next/link";
 import { links } from "@/data/site";
 
-/** Sticky bottom bar on phones/tablets: Call · WhatsApp · Enquire. */
+/** Sticky bottom bar on phones/tablets: Call · WhatsApp · Book Now. */
 export function MobileActionBar() {
   const item =
     "flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-[0.66rem] font-caps uppercase tracking-[0.16em]";
@@ -25,10 +24,10 @@ export function MobileActionBar() {
         <MessageCircle className="size-5" aria-hidden="true" />
         WhatsApp
       </a>
-      <Link href="/contact#enquiry" data-track="enquire" className={`${item} bg-navy text-ivory`}>
+      <a href={links.booking} target="_blank" rel="noopener noreferrer" data-track="book" className={`${item} bg-navy text-ivory`}>
         <CalendarCheck className="size-5" aria-hidden="true" />
-        Enquire
-      </Link>
+        Book Now
+      </a>
     </nav>
   );
 }

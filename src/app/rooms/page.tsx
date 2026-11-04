@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { RoomsShowcase } from "@/components/rooms/RoomsShowcase";
 import { faqs, toQA } from "@/data/faqs";
 import { images } from "@/data/images";
-import { site } from "@/data/site";
+import { links, site } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { publishedRooms } from "@/data/rooms";
 import { buildMetadata } from "@/lib/metadata";
@@ -39,8 +39,8 @@ export default function RoomsPage() {
         crumbs={[{ name: "Rooms", path: "/rooms" }]}
         intro={
           <p>
-            Sai Shree Hotel offers rooms for pilgrims, couples and families visiting Shirdi. Bookings are made by
-            enquiry: tell us your dates and guests, and our team will confirm availability and tariff.
+            Sai Shree Hotel offers rooms for pilgrims, couples and families visiting Shirdi. Book online, or
+            enquire: tell us your dates and guests, and our team will confirm availability and tariff.
           </p>
         }
       />
@@ -66,7 +66,8 @@ export default function RoomsPage() {
             ))}
           </ol>
           <p className="mt-10 max-w-2xl text-[0.98rem] leading-7 text-ink/85">
-            Call or WhatsApp <a href={`tel:${site.phone.e164}`} className="text-navy underline decoration-gold underline-offset-4">{site.phone.display}</a>,
+            <a href={links.booking} target="_blank" rel="noopener noreferrer" className="text-navy underline decoration-gold underline-offset-4">Book online</a>{" "}
+            for instant confirmation, or call or WhatsApp <a href={`tel:${site.phone.e164}`} className="text-navy underline decoration-gold underline-offset-4">{site.phone.display}</a>,
             email <a href={`mailto:${site.email}`} className="text-navy underline decoration-gold underline-offset-4">{site.email}</a>, or use our{" "}
             <Link href="/contact#enquiry" className="text-navy underline decoration-gold underline-offset-4">enquiry form</Link>.
             Travelling as a large family or group? Let us know the number of rooms you need.

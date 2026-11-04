@@ -356,13 +356,15 @@ export function Header() {
 
           <div className="flex items-center justify-end gap-2">
             <span className="hidden sm:block">
-              <Link
-                href="/contact#enquiry"
-                data-track="enquire"
+              <a
+                href={links.booking}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="book"
                 className={buttonClasses(overHero ? "gold" : "primary", "min-h-11 whitespace-nowrap px-5 py-3 xl:px-6")}
               >
-                Enquire Now
-              </Link>
+                Book Now
+              </a>
             </span>
             <button
               ref={toggleRef}
@@ -463,9 +465,16 @@ export function Header() {
               </div>
             </nav>
             <div className="container-luxe relative space-y-3 pb-10">
-              <Link href="/contact#enquiry" onClick={() => close(false)} data-track="enquire" className={buttonClasses("gold", "w-full")}>
-                Enquire Now
-              </Link>
+              <a
+                href={links.booking}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => close(false)}
+                data-track="book"
+                className={buttonClasses("gold", "w-full")}
+              >
+                Book Now
+              </a>
               <div className="grid grid-cols-2 gap-3">
                 <a href={links.tel} data-track="call" className={buttonClasses("outline-light", "w-full gap-2 px-3")}>
                   <Phone className="size-4" aria-hidden="true" /> Call

@@ -92,7 +92,10 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
               </>
             )}
             <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={`/contact?room=${room.slug}#enquiry`} track={`room-enquiry:${room.slug}`}>
+              <ButtonLink href={links.booking} track={`room-book:${room.slug}`}>
+                Book Now
+              </ButtonLink>
+              <ButtonLink href={`/contact?room=${room.slug}#enquiry`} variant="outline" track={`room-enquiry:${room.slug}`}>
                 Enquire About This Room
               </ButtonLink>
               <ButtonLink href={links.whatsapp(`Namaste, I would like to enquire about the ${room.name} at Sai Shree Hotel.`)} variant="outline">

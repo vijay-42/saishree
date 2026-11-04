@@ -58,10 +58,10 @@ export default function AboutPage() {
 
             <h2>How booking works</h2>
             <p>
-              We take bookings by enquiry rather than through an instant online booking engine. Tell us your dates and
-              the number of guests by phone, WhatsApp, email or our <Link href="/contact#enquiry">enquiry form</Link>,
-              and our team will confirm availability and tariff with you directly. It is a more personal way to plan a
-              pilgrimage — and you can ask us anything before you travel.
+              You can <a href={links.booking} target="_blank" rel="noopener noreferrer">book online</a> to check live
+              availability and confirm your room instantly. Prefer to talk first? Tell us your dates and the number of
+              guests by phone, WhatsApp, email or our <Link href="/contact#enquiry">enquiry form</Link>, and our team
+              will confirm availability and tariff with you directly — and you can ask us anything before you travel.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export default function AboutPage() {
                 { label: "Location", value: "Shirdi, Ahilyanagar district, Maharashtra" },
                 { label: "Address", value: fullAddress },
                 { label: "Operated by", value: site.operator },
-                { label: "Bookings", value: "By enquiry — phone, WhatsApp, email or online form" },
+                { label: "Bookings", value: "Online booking, or by phone, WhatsApp, email or enquiry form" },
                 { label: "Phone", value: <a href={links.tel} className="underline decoration-gold underline-offset-4">{site.phone.display}</a> },
                 { label: "Email", value: <a href={links.mailto} className="underline decoration-gold underline-offset-4">{site.email}</a> },
               ]}

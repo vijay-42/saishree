@@ -24,7 +24,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "How can I enquire about a room?",
-    answer: `Bookings at Sai Shree Hotel are made by enquiry. Call ${site.phone.display}, message us on WhatsApp on the same number, email ${site.email}, or send the enquiry form on our Contact page with your dates and number of guests. Our team will reply to confirm availability and tariff.`,
+    answer: `You can book online with the Book Now button, or enquire directly. Call ${site.phone.display}, message us on WhatsApp on the same number, email ${site.email}, or send the enquiry form on our Contact page with your dates and number of guests. Our team will reply to confirm availability and tariff.`,
     verified: true,
     home: true,
   },
@@ -71,7 +71,7 @@ export const faqs: Faq[] = [
   {
     question: "Can I book a room online?",
     answer:
-      "We do not take instant online bookings. Send an enquiry by phone, WhatsApp, email or the website form, and our team will confirm availability and tariff with you directly.",
+      "Yes. Use the Book Now button on our website to check live availability and book a room online. You can also send an enquiry by phone, WhatsApp, email or the website form, and our team will confirm availability and tariff with you directly.",
     verified: true,
   },
   {

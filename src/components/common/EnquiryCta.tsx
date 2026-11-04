@@ -12,7 +12,7 @@ type Props = {
 /** Closing call-to-action band used at the end of most pages. */
 export function EnquiryCta({
   title = "Tell us your dates. We’ll do the rest.",
-  text = "Call, WhatsApp or use the enquiry form, and someone at the hotel will get back to you.",
+  text = "Book online in a few clicks, or call, WhatsApp or send an enquiry and someone at the hotel will get back to you.",
 }: Props) {
   return (
     <section aria-labelledby="enquiry-cta-title" className="on-dark jaali relative overflow-hidden bg-navy text-ivory">
@@ -24,7 +24,10 @@ export function EnquiryCta({
         </h2>
         <p className="lead mx-auto mt-6 max-w-xl">{text}</p>
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/contact#enquiry" variant="gold" track="enquire" icon={<ArrowRight className="size-4" />}>
+          <ButtonLink href={links.booking} variant="gold" track="book" icon={<ArrowRight className="size-4" />}>
+            Book Now
+          </ButtonLink>
+          <ButtonLink href="/contact#enquiry" variant="outline-light" track="enquire">
             Send an enquiry
           </ButtonLink>
           <ButtonLink href={links.whatsapp()} variant="outline-light" track="whatsapp" icon={<MessageCircle className="size-4" />}>
