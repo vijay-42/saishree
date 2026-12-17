@@ -16,6 +16,8 @@ const whatsappNumber = env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "91779811
 
 export const site = {
   name: "Sai Shree Hotel",
+  /** Full property name, shown in the logo and footer address. */
+  fullName: "Sai Shree Hotel by Alaukik",
   shortName: "Sai Shree",
   /** Operating entity, as shown on the previous website ("Unit of Alaukik Hotels LLP"). */
   operator: "Alaukik Hotels LLP",

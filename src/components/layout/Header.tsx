@@ -298,9 +298,9 @@ export function Header() {
         </div>
 
         <div className="container-luxe grid h-20 grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[auto_1fr_auto]">
-          <Link href="/" className="relative block h-10 w-[167px] lg:h-11 lg:w-[184px] xl:h-12 xl:w-[200px]" aria-label={`${site.name} — home`}>
+          <Link href="/" className="relative block h-10 w-[167px] lg:h-11 lg:w-[184px] xl:h-12 xl:w-[200px]" aria-label={`${site.fullName} — home`}>
             <Image
-              src="/images/brand/logo-horizontal-light.png"
+              src="/images/brand/logo-horizontal-alaukik-light.png"
               alt=""
               width={627}
               height={150}
@@ -309,7 +309,7 @@ export function Header() {
               className={cn("absolute inset-0 h-full w-auto transition-opacity duration-500", overHero || open ? "opacity-100" : "opacity-0")}
             />
             <Image
-              src="/images/brand/logo-horizontal.png"
+              src="/images/brand/logo-horizontal-alaukik.png"
               alt=""
               width={627}
               height={150}

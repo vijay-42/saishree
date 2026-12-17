@@ -1,4 +1,8 @@
 {
+  "/images/brand/logo-alaukik-light.png": {
+    "width": 461,
+    "height": 316
+  },
   "/images/brand/logo-full-light.png": {
     "width": 461,
     "height": 371
@@ -6,6 +10,14 @@
   "/images/brand/logo-full.png": {
     "width": 461,
     "height": 371
+  },
+  "/images/brand/logo-horizontal-alaukik-light.png": {
+    "width": 627,
+    "height": 150
+  },
+  "/images/brand/logo-horizontal-alaukik.png": {
+    "width": 627,
+    "height": 150
   },
   "/images/brand/logo-horizontal-light.png": {
     "width": 627,

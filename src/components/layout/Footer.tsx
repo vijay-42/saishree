@@ -14,8 +14,8 @@ export function Footer() {
       />
       <div className="container-luxe relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
         <div className="lg:col-span-4">
-          <Link href="/" aria-label={`${site.name} — home`} className="inline-block">
-            <Image src="/images/brand/logo-light.png" alt="" width={461} height={316} sizes="160px" className="h-auto w-36" />
+          <Link href="/" aria-label={`${site.fullName} — home`} className="inline-block">
+            <Image src="/images/brand/logo-alaukik-light.png" alt="" width={461} height={316} sizes="160px" className="h-auto w-36" />
           </Link>
           <p className="mt-8 max-w-sm text-[0.95rem] leading-7 text-ivory/75">
             A hotel on Bayaja Bai Kote Road, Shirdi. The road is named after Bayajabai Kote, who fed Sai Baba in his
@@ -45,7 +45,7 @@ export function Footer() {
             <p className="flex gap-3">
               <MapPin className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
               <span>
-                {site.name}
+                {site.fullName}
                 <br />
                 {fullAddress}
               </span>
